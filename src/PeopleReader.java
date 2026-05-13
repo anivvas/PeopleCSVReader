@@ -2,16 +2,30 @@ import java.io.*;
 import java.util.*;
 
 /**
- * Читает данные о людях из CSV-файла.
+ * Утилита для чтения данных о людях из CSV-файла.
+ * <p>
+ * Считывает информацию о сотрудниках из файла формата CSV,
+ * создаёт объекты {@link Person} и возвращает их в списке.
+ * Подразделения кэшируются для предотвращения дублирования.
+ * </p>
+ *
+ * @author Savvina Alena
+ * @version 1.0
  */
 public class PeopleReader {
 
     /**
-     * Считывает людей из CSV-файла.
-     * @param csvFilePath путь к файлу в resources
-     * @param separator разделитель (обычно ";")
-     * @return список людей
-     * @throws IOException если файл не найден или ошибка чтения
+     * Считывает людей из CSV-файла и создаёт список объектов Person.
+     * <p>
+     * Файл должен находиться в папке resources проекта.
+     * Ожидается формат: id;name;gender;BirthDate;Division;Salary
+     * </p>
+     *
+     * @param csvFilePath путь к файлу в resources (например, "foreign_names.csv")
+     * @param separator разделитель полей в файле (обычно ';')
+     * @return список объектов Person с данными из файла
+     * @throws IOException если файл не найден или произошла ошибка чтения
+     * @throws NumberFormatException если данные в файле некорректны
      */
     public static List<Person> readPeople(String csvFilePath, char separator) throws IOException {
         List<Person> people = new ArrayList<>();
